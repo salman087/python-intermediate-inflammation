@@ -18,17 +18,33 @@ def load_csv(filename):
     return np.loadtxt(fname=filename, delimiter=',')
 
 
+def daily_aggregate(data, func):
+    """Apply an aggregation function to a 2d inflammation data array over patients.
+
+    :param data: 2D inflammation data array
+    :param func: Aggregation function to apply (e.g. np.mean, np.max, np.min)
+    """
+    return func(data, axis=0)
+
+
 def daily_mean(data):
     """Calculate the daily mean of a 2d inflammation data array."""
-    return np.mean(data, axis=0)
+    return daily_aggregate(data, np.mean)
 
 
 def daily_max(data):
     """Calculate the daily max of a 2d inflammation data array."""
-    return np.max(data, axis=0)
+    return daily_aggregate(data, np.max)
 
 
 def daily_min(data):
     """Calculate the daily min of a 2d inflammation data array."""
-    return np.min(data, axis=0)
+    return daily_aggregate(data, np.min)
+
+
+class Patient:
+    """A patient in an inflammation study."""
+
+    def __init__(self, name):
+        self.name = name
 
